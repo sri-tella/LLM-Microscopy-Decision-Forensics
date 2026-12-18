@@ -360,4 +360,4 @@ The selected 48-feature linear reward offers a mathematical and explainable desc
 
 We thank the organizers of **2026 ML for Microscopy**, and challenge contributor **Kamyar Barakati (University of Tennessee, Knoxville)**, for the Decision-Making Forensics challenge, starter notebook and dataset.
 
-This repository documents the Bearoscopes team's solution. Original challenge materials and data remain attributable to their respective creators and subject to their applicable terms.
+This repository documents the BearTrace team's solution. Original challenge materials and data remain attributable to their respective creators and subject to their applicable terms.
