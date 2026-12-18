@@ -2,7 +2,7 @@
 
 ## Understanding GPT's microscopy decisions through interpretable preference learning and SHAP
 
-**Team:** Bearoscopes — Baylor University  
+**Team:** BearTrace
 **Contributors:** Sri Manjusha Tella and Joseph Yu  
 **Challenge:** 2026 ML for Microscopy — 1.3 Decision-Making Forensics
 
