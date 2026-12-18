@@ -1,10 +1,10 @@
-# Challenge 1.3 — Decision-Making Forensics
+# Challenge 1.3 - Decision-Making Forensics
 
 ## Understanding GPT's microscopy decisions through interpretable preference learning and SHAP
 
 **Team:** BearTrace
 **Contributors:** Sri Manjusha Tella and Joseph Yu  
-**Challenge:** 2026 ML for Microscopy — 1.3 Decision-Making Forensics
+**Challenge:** 2026 ML for Microscopy - 1.3 Decision-Making Forensics
 
 ### Overview
 
@@ -77,13 +77,13 @@ flowchart TD
     L --> M[Retain selected linear and boosted reference models]
 ```
 
-### Step 1 — Data understanding and validation
+### Step 1 - Data understanding and validation
 
 We inspected the available input files and recorded SHA-256 fingerprints for reproducibility. We verified candidate counts, valid selected indices, image shapes, finite numerical values and consistency between recorded selections and candidate patches.
 
 We generated candidate-set visualizations and audited duplicate patch content using exact-value hashes. Exact matching does not detect near-duplicates or spatial overlap.
 
-### Steps 2–3 — Extract interpretable image features
+### Steps 2–3 - Extract interpretable image features
 
 Each candidate patch is a two-dimensional numerical image. We transform its pixel values into quantitative image descriptors that can be interpreted without requiring a deep image encoder.
 
@@ -105,7 +105,7 @@ For relative models, we also calculated each descriptor's rank and standardized 
 
 This produced **144 inputs** for the selected gradient-boosted model. These calculations use the presented candidates, not the choice label. Feature values describe image properties; they are not direct calibrated measurements of physical roughness or material composition.
 
-### Steps 4–6 — Baselines and mathematical reward learning
+### Steps 4–6 - Baselines and mathematical reward learning
 
 The primary interpretable model is L2-regularized conditional logistic regression, also called a conditional softmax choice model.
 
@@ -140,7 +140,7 @@ We compared this approach with:
 
 The tree-based classifiers use candidate-level selected/unselected targets. Their scores rank the candidates; they should not be interpreted as calibrated conditional choice probabilities.
 
-### Steps 7–9 — Explain the predictions with SHAP
+### Steps 7–9 - Explain the predictions with SHAP
 
 For the linear conditional reward, we calculated exact interventional linear SHAP contributions relative to a training-derived background:
 
@@ -158,7 +158,7 @@ We generated candidate grids, actual-versus-predicted examples, coefficient plot
 
 **SHAP explains our surrogate models, not GPT's internal reasoning.** It cannot establish causal relationships, recover a unique hidden objective, or prove that GPT explicitly calculates the same image features.
 
-### Steps 10–12 — Ablation, simulations and initial evaluation
+### Steps 10–12 - Ablation, simulations and initial evaluation
 
 We removed individual features and refit the initial linear models to investigate sensitivity. Ablations were descriptive, not a method for choosing features using test performance.
 
@@ -177,7 +177,7 @@ Our initial GPT evaluation trained on two complete traces and tested on the rema
 
 This negative result motivated a closer examination of whether the three traces actually exhibit the same preferences. It remains important evidence that our models do not establish reliable transfer to entirely unseen GPT traces.
 
-### Step 13 — Detect strategy heterogeneity and learn trace-specific rewards
+### Step 13 - Detect strategy heterogeneity and learn trace-specific rewards
 
 GPT traces 0 and 1 received 100 identical ordered candidate sets at corresponding decision steps, but selected the same patch only once. GPT trace 2 did not contain an exact matching full set with those two traces.
 
@@ -187,7 +187,7 @@ We therefore investigated a second evaluation question: **Can earlier choices fr
 
 For each trace, the first 70 decisions were used for training and the final 30 for testing. Training sets from different traces were not pooled for the trace-specific models. The original 12-feature trace-specific conditional linear model achieved 26.67% top-1 accuracy; the trace-specific Random Forest achieved 32.22% on these same 90 later decisions.
 
-### Step 14 — Enhance features and ranking with chronological validation
+### Step 14 - Enhance features and ranking with chronological validation
 
 We expanded the image features from 12 to 48, constructed the 144-input relative representation, and compared the candidate ranking approaches.
 
@@ -207,7 +207,7 @@ We retained two complementary models:
 
 The globally selected boosted configuration was shared across traces, but its fitted models were trace-specific.
 
-### Step 15 — Investigate additional spatial morphology and nonlinear rewards
+### Step 15 - Investigate additional spatial morphology and nonlinear rewards
 
 We tested a spatial representation of **73 total descriptors**: the 48 advanced descriptors plus 23 regional, spatial-frequency and orientation descriptors and two within-set dissimilarity measures. A 219-input relative representation was also examined.
 
